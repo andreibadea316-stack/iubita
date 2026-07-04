@@ -1,0 +1,129 @@
+﻿<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ff6f9f" />
+    <title>Puzzle-ul nostru</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="soft-bg" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <section class="gate-screen" id="gateScreen">
+        <div class="gate-panel">
+          <p class="eyebrow">doar pentru tine</p>
+          <h1>Puzzle-ul nostru</h1>
+          <p class="gate-copy">
+            Ai aici câteva bucăți din noi. Nu se arată tot din prima,
+            pentru că unele lucruri frumoase merită descoperite încet.
+          </p>
+
+          <form class="password-form" id="passwordForm">
+            <label for="passwordInput">Parola inimii</label>
+            <div class="password-row">
+              <input
+                id="passwordInput"
+                type="password"
+                autocomplete="current-password"
+                placeholder="scrie parola"
+                required
+              />
+              <button type="submit">Intră</button>
+            </div>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="main-screen is-hidden" id="mainScreen">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">misiune roz</p>
+            <h2>Alege un puzzle</h2>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">Resetează progresul</button>
+        </header>
+
+        <section class="puzzle-menu" id="puzzleMenu" aria-label="Lista puzzle-urilor"></section>
+
+        <section class="puzzle-stage is-hidden" id="puzzleStage" aria-live="polite">
+          <div class="stage-header">
+            <button class="back-button" id="backButton" type="button">Înapoi</button>
+            <div>
+              <p class="eyebrow" id="stageEyebrow">puzzle</p>
+              <h2 id="stageTitle">Puzzle</h2>
+            </div>
+          </div>
+
+          <div class="stage-layout">
+            <div class="board-wrap">
+              <div class="board" id="board" aria-label="Puzzle cu poza ascunsă"></div>
+            </div>
+
+            <aside class="side-panel">
+              <p class="side-kicker">Cum se joaca</p>
+              <p>
+                Apasa pe o piesa, apoi pe alta, ca sa le schimbi locul.
+                Pune numerele de la 1 la 9 in ordine, iar poza apare clar.
+              </p>
+              <div class="moves-box">
+                <span>Mutari</span>
+                <strong id="movesCount">0</strong>
+              </div>
+              <p class="check-message" id="checkMessage"></p>
+              <div class="action-row">
+                <button class="primary-button" id="checkButton" type="button">Verifica</button>
+                <button class="ghost-button" id="shuffleButton" type="button">Amesteca iar</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="reveal-screen is-hidden" id="revealScreen">
+          <div class="reveal-photo-wrap">
+            <img id="revealPhoto" alt="Poza noastră deblocată" />
+          </div>
+          <div class="reveal-copy">
+            <p class="eyebrow" id="revealKicker">ai reușit</p>
+            <h2 id="revealTitle">Poza e a ta</h2>
+            <p id="revealMessage"></p>
+            <button class="primary-button" id="nextButton" type="button">Continuă</button>
+          </div>
+        </section>
+
+        <section class="final-screen is-hidden" id="finalScreen">
+          <div class="final-panel">
+            <p class="eyebrow">toate piesele sunt la locul lor</p>
+            <h2>Pentru tine, iubirea mea</h2>
+            <p>
+              Dacă ai ajuns aici, ai pus la loc toate bucățile noastre.
+              Și adevărul meu e simplu: în orice poză, în orice zi, în orice
+              liniște sau râs, tu ești partea care face totul să aibă sens.
+            </p>
+            <p>
+              Nu te iubesc doar când e ușor, frumos sau perfect. Te iubesc
+              și în zilele mici, în momentele aiurite, în felul în care
+              rămânem noi chiar și când lumea e mult prea gălăgioasă.
+            </p>
+            <p class="signature">Te iubesc. Azi, mâine și în toate viețile în care te-aș găsi din nou.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="menuCardTemplate">
+      <button class="puzzle-card" type="button">
+        <span class="card-number"></span>
+        <span class="card-title"></span>
+        <span class="card-note"></span>
+        <span class="card-status"></span>
+      </button>
+    </template>
+
+    <script src="assets/data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+
